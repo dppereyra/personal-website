@@ -7,8 +7,8 @@
 // Neither Netlify variable answers that on its own. CONTEXT is 'production'
 // for any Netlify site's own production-branch build, not only the real one.
 // URL is a project's primary domain for EVERY build of that project, so on a
-// single project serving both production and the `staging` branch deploy,
-// staging's URL is www.dppereyra.com too. The reliable check is the address
+// single project serving both production and the `dev` branch deploy (staging),
+// that deploy's URL is www.dppereyra.com too. The reliable check is the address
 // this particular build actually serves (resolveSiteUrl) compared against the
 // known production origins.
 const PRODUCTION_ORIGINS = new Set([
@@ -27,7 +27,7 @@ type SiteEnv = Partial<Record<'SITE_URL' | 'CONTEXT' | 'URL' | 'DEPLOY_PRIME_URL
 // A production-context build serves the project's stable primary domain
 // (URL); DEPLOY_PRIME_URL there can be an ephemeral branch alias, which would
 // break permanent links such as RSS guids. Every other context (branch
-// deploys such as `staging`, deploy previews) serves its own address,
+// deploys such as `dev` (staging), deploy previews) serves its own address,
 // DEPLOY_PRIME_URL. SITE_URL overrides both, e.g. for a local production build.
 export function resolveSiteUrl(env: SiteEnv = process.env): string {
   return env.SITE_URL

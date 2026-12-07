@@ -5,9 +5,10 @@ import { browserEntityGuid, deploymentInput } from './marker.js';
 
 const NR = { NEW_RELIC_API_KEY: 'NRAK-TEST', NEW_RELIC_ACCOUNT_ID: '1111111', NEW_RELIC_APP_ID: '2222222222' };
 const PRODUCTION = { ...NR, CONTEXT: 'production', URL: 'https://www.dppereyra.com', COMMIT_REF: 'abc123def4567890', BRANCH: 'production', DEPLOY_URL: 'https://6ac5-dppereyra-website.netlify.app', DEPLOY_ID: '6ac5' };
-// The current separate staging site also builds in the 'production' context.
+// A separate Netlify site (like the retired www-dppereyra-staging) builds its own
+// production branch in the 'production' context too.
 const LEGACY_STAGING_SITE = { ...PRODUCTION, URL: 'https://www-dppereyra-staging.netlify.app', BRANCH: 'staging' };
-const STAGING_BRANCH = { ...PRODUCTION, CONTEXT: 'branch-deploy', BRANCH: 'staging' };
+const STAGING_BRANCH = { ...PRODUCTION, CONTEXT: 'branch-deploy', BRANCH: 'dev' };
 const PREVIEW = { ...PRODUCTION, CONTEXT: 'deploy-preview', BRANCH: 'feature-x' };
 
 // Netlify refuses to load a plugin whose entry module exports anything other
@@ -40,9 +41,9 @@ describe('deploymentInput', () => {
   });
 
   it.each([
-    ['the staging branch deploy', STAGING_BRANCH],
+    ['the dev branch deploy (staging)', STAGING_BRANCH],
     ['a deploy preview', PREVIEW],
-    ['the separate staging site', LEGACY_STAGING_SITE],
+    ['a separate site building in the production context', LEGACY_STAGING_SITE],
   ])('records nothing for %s', (_label, env) => {
     expect(deploymentInput(env)).toBeNull();
   });
