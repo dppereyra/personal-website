@@ -1,6 +1,6 @@
 // @vitest-environment node
-// mise.toml pins the local toolchain, while CI, Netlify and .node-version each
-// name versions of their own. These checks keep them from drifting apart, and
+// mise.toml pins the local toolchain, while CI and Netlify each name versions
+// of their own. These checks keep them from drifting apart, and
 // keep every mise task that wraps an npm script pointing at one that exists.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -32,10 +32,6 @@ function ciValues(key: string): string[] {
 }
 
 describe('mise.toml tool versions', () => {
-  it('pins the same Node version as .node-version', () => {
-    expect(tool('node')).toBe(read('.node-version').trim());
-  });
-
   it('pins a Node release in the major line CI and Netlify use', () => {
     const major = tool('node').split('.')[0];
     expect(new Set(ciValues('node-version'))).toEqual(new Set([major]));

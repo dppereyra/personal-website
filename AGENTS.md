@@ -34,11 +34,11 @@ npm run generate:slides  # Generate a downloadable PDF for each slide deck
 
 ### mise
 
-[mise](https://mise.jdx.dev) (`mise.toml`) manages the local toolchain and wraps the common commands as tasks. `mise install` provides Node (matching `.node-version`), Python and the Trivy CLI at the versions CI uses, and mise activates the `.venv-robot` virtualenv so `robot` is on `PATH`. Run `mise tasks` for the list; `mise run ci` runs the full build, the Robot helper unit tests and the Trivy gate.
+[mise](https://mise.jdx.dev) (`mise.toml`) manages the local toolchain and wraps the common commands as tasks. `mise install` provides Node, Python and the Trivy CLI at the versions CI uses, and mise activates the `.venv-robot` virtualenv so `robot` is on `PATH`. Run `mise tasks` for the list; `mise run ci` runs the full build, the Robot helper unit tests and the Trivy gate.
 
 - The npm scripts stay the canonical commands: CI and Netlify call them, and mise tasks wrap them (`run = "npm run …"`) instead of redefining them. Add a script to `package.json` first, then a task that calls it; never remove an npm script because a mise task covers it
 - Tasks with no npm equivalent live only in `mise.toml`: `robot:unit`, `robot:e2e` (build, serve and run Robot in Chrome then Firefox; `ROBOT_BROWSERS=chrome` narrows it), `trivy` and `ci`
-- When bumping Node, Python or Trivy, change `mise.toml` together with `.node-version`, `ci.yml` and `netlify.toml`; `src/tooling-versions.test.ts` fails when they disagree, and also when a task calls an npm script that doesn't exist
+- When bumping Node, Python or Trivy, change `mise.toml` together with `ci.yml` and `netlify.toml`; `src/tooling-versions.test.ts` fails when they disagree, and also when a task calls an npm script that doesn't exist
 
 ## Agent Guidelines
 

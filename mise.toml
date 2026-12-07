@@ -2,7 +2,7 @@
 # `mise tasks` lists the tasks. The npm scripts in package.json remain the
 # canonical commands (CI and Netlify call them), so tasks here wrap them rather
 # than redefining them. src/tooling-versions.test.ts keeps these versions in
-# step with .node-version, CI and netlify.toml.
+# step with CI and netlify.toml.
 
 [tools]
 node = "24.18.0"
