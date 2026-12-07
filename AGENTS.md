@@ -32,6 +32,16 @@ npm run generate:resume  # Generate resume PDF from resume.json
 npm run generate:slides  # Generate a downloadable PDF for each slide deck
 ```
 
+### mise
+
+[mise](https://mise.jdx.dev) (`mise.toml`) manages the local toolchain and wraps the common commands as tasks. `mise install` provides Node, Python and the Trivy CLI at the versions CI uses, and mise activates the `.venv-robot` virtualenv so `robot` is on `PATH`. Run `mise tasks` for the list; `mise run ci` runs the full build, the Robot helper unit tests and the Trivy gate.
+
+- The npm scripts stay the canonical commands: CI and Netlify call them, and mise tasks wrap them (`run = "npm run …"`) instead of redefining them. Add a script to `package.json` first, then a task that calls it; never remove an npm script because a mise task covers it
+- Tasks with no npm equivalent live only in `mise.toml`: `robot:unit`, `robot:e2e` (build, serve and run Robot in Chrome then Firefox; `ROBOT_BROWSERS=chrome` narrows it), `trivy` and `ci`
+- When bumping Node, Python or Trivy, change `mise.toml` together with `ci.yml` and `netlify.toml`; `src/tooling-versions.test.ts` fails when they disagree, and also when a task calls an npm script that doesn't exist
+- `.node-version` is not committed (a global gitignore on the maintainer's machine matches `.*-version`), so `mise.toml` is the only committed exact Node pin. Don't add checks or tooling that read `.node-version`
+- **mise is local-only, by decision (2026-12-08).** Don't wire it into CI or Netlify: keep `setup-node`, `setup-python` and `trivy-action` in `ci.yml` (no `jdx/mise-action`) and `NODE_VERSION` in `netlify.toml`. Netlify picks Node only from `.nvmrc`, `.node-version` or `NODE_VERSION`, and doesn't read `mise.toml`, so making `mise.toml` the single source of truth would still leave Netlify out. Revisit only once Netlify supports it; until then these Netlify community threads were still open: the [mise.toml feature request](https://answers.netlify.com/t/feature-request-mise-en-place-aka-mise-added-to-available-software-at-build-time/159041) and [mise panicking on a project's own mise config](https://answers.netlify.com/t/mise-panic-in-initializing-phase-when-project-has-its-own-mise-config/155472)
+
 ## Agent Guidelines
 
 - Prefer minimal, targeted changes that fit the existing Astro, Svelte, Tailwind, and DaisyUI patterns.
@@ -93,7 +103,7 @@ verify with `npm test` and `npm run build:site` on the host.
 
 ## Development Environment
 
-Uses VS Code Dev Containers with:
+Locally, `mise install` sets up the toolchain (see [mise](#mise)). Alternatively, use VS Code Dev Containers with:
 - Node.js v24
 - Ubuntu 24.04 base image
 - Netlify CLI for deployment
