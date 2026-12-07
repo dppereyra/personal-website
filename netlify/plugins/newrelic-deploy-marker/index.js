@@ -4,8 +4,9 @@
 //
 // Only the real production site records markers. Like src/utils/site-context.ts,
 // that means a production-context build whose URL is the production origin:
-// the current separate staging site also builds in the 'production' context,
-// and on a single Netlify project branch deploys and previews never do.
+// a separate Netlify site (like the retired staging site) also builds in the
+// 'production' context, and on a single Netlify project branch deploys and
+// previews never do.
 //
 // NEW_RELIC_API_KEY is a New Relic User key (NRAK-…). It is a secret Netlify
 // variable, sent only in a request header, and never logged. A failure here is

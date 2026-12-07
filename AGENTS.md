@@ -319,7 +319,7 @@ npm run generate:resume
 ## CI/CD
 
 **GitHub Actions** (`.github/workflows/ci.yml`):
-- Runs on all pushes to `production`/`staging`/`master` and on all pull requests
+- Runs on pushes to `dev` and `master`, and on pull requests into either
 - **Jobs:**
  - `lint-and-typecheck`: Runs `astro check` for type checking
   - `test`: Runs Vitest tests

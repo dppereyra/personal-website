@@ -10,7 +10,7 @@ const KEYS = {
   NEW_RELIC_LICENSE_KEY: 'NRJS-0000000000000000000',
 };
 const PRODUCTION = { ...KEYS, CONTEXT: 'production', URL: 'https://www.dppereyra.com', DEPLOY_PRIME_URL: 'https://production--dppereyra-website.netlify.app', BRANCH: 'production', COMMIT_REF: 'abc123def456' };
-const STAGING_BRANCH = { ...KEYS, CONTEXT: 'branch-deploy', URL: 'https://www.dppereyra.com', DEPLOY_PRIME_URL: 'https://staging--dppereyra-website.netlify.app', BRANCH: 'staging', COMMIT_REF: 'fedcba987654' };
+const STAGING_BRANCH = { ...KEYS, CONTEXT: 'branch-deploy', URL: 'https://www.dppereyra.com', DEPLOY_PRIME_URL: 'https://dev--dppereyra-website.netlify.app', BRANCH: 'dev', COMMIT_REF: 'fedcba987654' };
 const PREVIEW = { ...KEYS, CONTEXT: 'deploy-preview', URL: 'https://www.dppereyra.com', DEPLOY_PRIME_URL: 'https://deploy-preview-70--dppereyra-website.netlify.app', BRANCH: 'feature-x', COMMIT_REF: '0123456789ab' };
 const LEGACY_STAGING_SITE = { ...KEYS, CONTEXT: 'production', URL: 'https://www-dppereyra-staging.netlify.app', DEPLOY_PRIME_URL: 'https://staging--www-dppereyra-staging.netlify.app', BRANCH: 'staging', COMMIT_REF: '999999999999' };
 

@@ -42,7 +42,7 @@ describe('robots.txt', () => {
   });
 
   it.each([
-    ['the staging branch deploy', 'branch-deploy', 'https://staging--dppereyra-website.netlify.app'],
+    ['the dev branch deploy (staging)', 'branch-deploy', 'https://dev--dppereyra-website.netlify.app'],
     ['a deploy preview', 'deploy-preview', 'https://deploy-preview-70--dppereyra-website.netlify.app'],
   ])('disallows everything on %s of the single project, whose URL is the production domain', async (_label, context, prime) => {
     const body = await robotsFor('https://www.dppereyra.com', { CONTEXT: context, DEPLOY_PRIME_URL: prime });
