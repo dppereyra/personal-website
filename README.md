@@ -26,6 +26,8 @@ Personal website and blog built with Astro, Svelte, Tailwind CSS, and DaisyUI.
 
 ## Quick Start
 
+With [mise](https://mise.jdx.dev), `mise install && mise run install` sets up Node, Python, Trivy and every dependency; `mise tasks` lists the shortcuts (`mise run dev`, `mise run test`, `mise run ci`, …). The npm scripts below work the same with or without mise.
+
 ```bash
 # Install dependencies
 npm install
@@ -53,6 +55,8 @@ npm run test:robot:install
 
 This creates a local virtual environment in `.venv-robot` so Robot dependencies do not need to be installed into the system Python.
 
+With mise, `mise run robot:e2e` does everything below in one step (build, serve, run Chrome then Firefox, stop the server); `ROBOT_BROWSERS=chrome mise run robot:e2e` skips Firefox.
+
 Then build and preview the site in one terminal:
 
 ```bash
@@ -60,7 +64,7 @@ npm run build:site
 npm run preview:e2e
 ```
 
-Run the Robot suite in another terminal:
+Run the Robot suite in another terminal (mise activates `.venv-robot` for you, so the `PATH=` prefix is only needed without it):
 
 ```bash
 PATH="$(pwd)/.venv-robot/bin:$PATH" npm run test:robot:chrome

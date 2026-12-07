@@ -1,0 +1,84 @@
+# Local toolchain and task runner. `mise install` provides the tools below;
+# `mise tasks` lists the tasks. The npm scripts in package.json remain the
+# canonical commands (CI and Netlify call them), so tasks here wrap them rather
+# than redefining them. src/tooling-versions.test.ts keeps these versions in
+# step with .node-version, CI and netlify.toml.
+
+[tools]
+node = "24.18.0"
+python = "3.14"
+trivy = "0.74.0"
+
+[env]
+# Robot Framework lives in this virtualenv; mise activates it for tasks and
+# the shell, so `robot` is on PATH without activating it by hand.
+_.python.venv = { path = ".venv-robot", create = true }
+
+[tasks.install]
+description = "Install npm and Robot Framework dependencies"
+run = ["npm ci", "npm run test:robot:install"]
+
+[tasks.dev]
+description = "Start the Astro dev server"
+run = "npm run dev"
+
+[tasks.check]
+description = "Type-check with astro check"
+run = "npm run astro -- check"
+
+[tasks.test]
+description = "Run the Vitest suite"
+run = "npm run test"
+
+[tasks."test:coverage"]
+description = "Run Vitest with coverage reports in coverage/"
+run = "npm run test:coverage"
+
+[tasks.build]
+description = "Full production build: tests, resume PDF, slide PDFs, site"
+run = "npm run build"
+
+[tasks.preview]
+description = "Serve the built site from dist/"
+run = "npm run preview"
+
+[tasks."robot:install"]
+description = "Install Robot Framework dependencies into .venv-robot"
+run = "npm run test:robot:install"
+
+[tasks."robot:unit"]
+description = "Unit-test the Robot helper scripts (as CI does)"
+run = "python -m unittest discover -s tests/robot -p 'test_*.py'"
+
+[tasks."robot:e2e"]
+description = "Build the site, serve it, and run the Robot suites in Chrome and Firefox (as CI does)"
+# ROBOT_BROWSERS narrows the run, e.g. ROBOT_BROWSERS=chrome where Firefox
+# isn't installed. `astro preview` detaches into the background, so it is
+# stopped through its own CLI rather than by killing the npm process.
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+npm run generate:resume
+npm run generate:slides
+npm run build:site
+mkdir -p robot-results
+trap 'npm run astro -- preview stop > /dev/null 2>&1 || true' EXIT
+npm run preview:e2e > robot-results/preview.log 2>&1 &
+npx wait-on --timeout 60000 http://127.0.0.1:4321
+for browser in ${ROBOT_BROWSERS:-chrome firefox}; do
+  npm run "test:robot:$browser"
+done
+"""
+
+[tasks."robot:site"]
+description = "Run every Robot suite against a deployed site (set BASE_URL and NEW_RELIC_ENVIRONMENT)"
+run = "npm run test:robot:site"
+
+[tasks.trivy]
+description = "Trivy scan matching the CI gate"
+run = "trivy fs --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --ignore-unfixed --skip-dirs node_modules --skip-dirs .venv-robot ."
+
+[tasks.ci]
+description = "Run the CI checks locally: full build, Robot helper tests, Trivy"
+depends = ["robot:unit", "trivy"]
+run = "npm run build"

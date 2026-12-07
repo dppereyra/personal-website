@@ -47,3 +47,6 @@ public/slides/*.pdf
 
 # Local tooling
 .opencode/
+
+# mise
+mise.local.toml
